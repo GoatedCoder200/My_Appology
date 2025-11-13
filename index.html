@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Parisienne&display=swap" rel="stylesheet" />
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;              /* was center – now top so it fits */
+    padding:20px;
+    background:radial-gradient(circle at top,#ffe6f3 0,#ffc3de 45%,#ffb0d3 100%);
+    font-family:"Poppins",sans-serif;
+    color:#5e1747;
+    text-align:center;
+    overflow-x:hidden;                   /* allow vertical scroll */
+  }
+
+  .card{
+    width:min(900px,100%);
+    background:#ffeef7;
+    border-radius:26px;
+    padding:26px 22px 30px;
+    box-shadow:0 22px 50px rgba(0,0,0,.18);
+    position:relative;
+    margin:10px auto 30px;               /* some breathing space */
+  }
+
+  h1{
+    font-family:"Parisienne",cursive;
+    font-size:clamp(34px,6vw,50px);
+    color:#c61d6d;
+    margin-bottom:8px;
+    font-weight:400;
+  }
+  .subtitle{
+    font-size:clamp(15px,2.4vw,17px);
+    margin-bottom:16px;
+    color:#8a3d6a;
+  }
+
+  /* slideshow */
+  .slideshow{
+    position:relative;
+    width:100%;
+    max-width:650px;
+    aspect-ratio:4/3;
+    margin:18px auto 10px;
+    border-radius:24px;
+    overflow:hidden;
+    background:#000;
+    box-shadow:0 14px 30px rgba(0,0,0,.25);
+  }
+
+  .slideshow img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity 1.2s ease-in-out;
+  }
+  .slideshow img.active{
+    opacity:1;
+  }
+
+  .caption{
+    font-size:14px;
+    opacity:.75;
+    margin-bottom:18px;
+  }
+
+  .text{
+    font-size:clamp(15px,2.7vw,17px);
+    max-width:520px;
+    margin:0 auto 16px;
+    color:#6a2351;
+    line-height:1.6;
+  }
+
+  .start{
+    margin-top:10px;
+    padding:11px 20px;
+    border-radius:999px;
+    border:none;
+    background:linear-gradient(90deg,#ff2d6b,#ff8ac4);
+    color:#fff;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    box-shadow:0 10px 22px rgba(255,64,130,.35);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .start:active{
+    transform:scale(.95);
+  }
+  .start span.emoji{
+    font-size:18px;
+  }
+
+  /* floating hearts */
+  .heart{
+    position:fixed;
+    font-size:18px;
+    opacity:.9;
+    animation:float 8s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes float{
+    0%{transform:translateY(110vh) translateX(0) scale(1);opacity:0}
+    10%{opacity:1}
+    100%{transform:translateY(-10vh) translateX(-30px) scale(1.5);opacity:0}
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>For you, my love ❤️</h1>
+
+  <p class="subtitle">Even when you're mad at me, you're still my favourite person.</p>
+
+  <!-- Slideshow -->
+  <div class="slideshow" id="slideshow">
+    <img src="image1.jpeg" class="active">
+    <img src="image2.jpeg">
+    <img src="image3.jpeg">
+  </div>
+
+  <p class="caption">These little memories remind me how lucky I am to have you.</p>
+
+  <p class="text">
+    I’m really sorry for hurting you. You don’t deserve that.  
+    You mean so much to me, and I never want to be the reason you feel upset.  
+    I love us. I love the way we are together. And I love you so, so much. 
+    I really hope this appolgy would make up for it, this is my way of showing love to you like you do it through art, i do it with my coding skillz&lt;3. 
+  </p>
+
+  <p class="text">
+    Tap below and let our song play. Let it feel like i’m hugging you from here. 🤍
+  </p>
+
+  <button class="start" id="startBtn">
+    <span class="emoji">▶️</span> Play our new fav song <3
+  </button>
+</div>
+
+<audio id="bgSong" src="coldmess.mp3" preload="auto"></audio>
+
+<script>
+  /* hearts floating */
+  function spawnHeart(){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent='💖';
+    h.style.left=Math.random()*100+'vw';
+    h.style.animationDuration=(7+Math.random()*4)+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),10000);
+  }
+  for(let i=0;i<12;i++) spawnHeart();
+  setInterval(spawnHeart,1800);
+
+  /* slideshow */
+  const slides = document.querySelectorAll('#slideshow img');
+  let current = 0;
+  function showSlide(i){
+    slides.forEach((img,idx)=>img.classList.toggle('active',idx===i));
+  }
+  setInterval(()=>{
+    current = (current+1)%slides.length;
+    showSlide(current);
+  }, 3500);
+
+  /* music */
+  const startBtn = document.getElementById('startBtn');
+  const audio = document.getElementById('bgSong');
+  let playing = false;
+
+  startBtn.addEventListener('click', async ()=>{
+    try{
+      if(!playing){
+        audio.volume = 0.7;
+        await audio.play();
+        playing = true;
+        startBtn.innerHTML = '<span class="emoji">⏸</span> Pause';
+      } else {
+        audio.pause();
+        playing = false;
+        startBtn.innerHTML = '<span class="emoji">▶️</span> play our song';
+      }
+    }catch(err){
+      alert("tap again if the song didn't start — the browser sometimes blocks it.");
+    }
+  });
+</script>
+
+</body>
+</html>
